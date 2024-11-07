@@ -1,7 +1,122 @@
 # Episode 1 - Camera and Character Movement
+
   * Sprite lar indirilir, "Assets" klasörü altına "Sprites" isminde bir klasör oluşturup indirilen dosyalar buraya sürüklenir.
      * https://opengameart.org/content/2d-rpg-character-walk-spritesheet
      * https://opengameart.org/content/zelda-like-tilesets-and-sprites
 
+  * Oyun içinde "**rpg_sprite_walk**" karakterini kullanacağız. Kullanabilmek için sprite ları parçalamamız gerekiyor.
+     * "rpg_sprite_walk" seçilip "Sprite Mode: Multiple" seçilir. 
+     * "**Sprite Editor**" butonu ile parçalama ekranı açılır.
+     * Sol üst panelden "**Slice**" seçilir, "**Type: Grid By Cell Count**" seçilir. Resimde Column: 8, Row: 4 olduğu için bu değerler girilip "Slice" butonu ile parçalama yapılır.
+
+  * Parçalanan sprite içerisinden aşağı yönlü hareketi içeren parçalar seçilip sahneye sürüklendiğinde yeni bir animasyon'u otomatik olarak oluşturuyoruz. Animasyonun konumu olarak "Sprites" altında "AnimationClips" isminde bir klasör oluşturup, animasyonu "MainCharacter_WalkAnimation_Down" isminde kaydediyoruz.
+![](https://github.com/aydinerkeskin/StardewValleyLikeGame/blob/main/WikiFiles/Episode_1/parcalanan_sprite_dan_animasyon_%C3%BCretme.PNG)
+
+  * "AnimationClips" klasörü altında animasyonla birlikte "rpg_sprite_walk_0" isminde bir animation controller da otomatik olarak oluşturulmuştu. Karmaşıklığı önlemek için "Sprites" klasörü altına "AnimatorController" klasörü oluşturulup "rpg_sprite_walk_0" dosyası buraya kopyalanıyor.
+
+  * Parçalanmış sprite ları ekrana sürüklediğimizde oluşan "Hierarchy" den görebileceğimiz "rpg_sprite_walk_0" isimli objeye "**MainCharacter**" ismini veriyoruz.
+
+  * Karakterimize hareket özelliğini kazandıracağız. Öncelikle "MainCharacter" e "**Rigidbody 2D**" ekliyoruz ki fizik kurallarını uygulayabilelim. Rigidbody eklendiğinde oyunu çalıştırırsak, varsayılan yerçekiminden dolayı karakterimiz sahneden aşağıya düşecektir. Bunun önüne geçmek için "**Gravity Scale**: 0" olarak ayarlamamız gerekiyor. "MainCharacter" e eklemek için "Assets" klasörü altına "Sprites" ismide bir klasör oluşturup içerisine "CharacterController2D" scriptini oluşturuyoruz.
+### CharacterController2D:
+```c#
+[RequireComponent(typeof(Rigidbody2D))]
+public class CharacterController2D : MonoBehaviour
+{
+    private Rigidbody2D _rigidbody2D;
+    [SerializeField]
+    public float speed = 2.0f;
+    private Vector2 _motionVector;
+    void Awake()
+    {
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+    void Update()
+    {
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+        _motionVector = new Vector2(horizontal, vertical);
+    }
+    void FixedUpdate()
+    {
+        Move();
+    }
+    private void Move()
+    {
+        _rigidbody2D.velocity = _motionVector * speed;
+    }
+}
+```
+
+  * Eklediğimiz scriptle birlikte karakterimizi hareket ettirebiliyoruz, fakat kamera karakterimizi takip etmiyor. Bunun için paket yöneticisinden "Cinemachime 2.6.0" versiyonunu yüklüyoruz.
+    * "Hierarchy" panelinde sağ tıkla açılan panelde "Cinamachine -> 2D Camera" ile "CM vcam1" sanal kamerasını oluşturuyoruz.
+    * Sanal kamera seçiliyken "Inspector" deki "**Follow**" alanına "MainCharacter" i seçip atıyoruz.
+    * Sanal kamera seçiliyken "Inspector" deki "**Lens -> Orto Size**" değerini 2.5 olarak ayarlıyoruz.
+
+  * Kullandığımız görsellerde bulanık görünüm var, "Sprites" klasörü altındaki tüm görseller seçiliyken düzeltme için;
+    * "**Advanced -> FilterMode**" için "Point (no filter)" değeri seçiliyor.
+    * "**Compression**" için "None" değeri seçiliyor.
+    "Apply" butonuyla seçili ayarlar görsellere uygulanıyor.
+
+  * Karakterimizin hareketleri kesikli şekilde görünüyor. Bu kesikli görünümü gidermek için "MainCharacter" seçiliyken "Rigidbody 2D" içerisinden "**Interpolate: Interpolate**" olarak ayarlanmalıdır.
+
+  * Karakterimiz hareket sırasında sadece aşağıya gidecekmiş gibi hareket ediyor. Hangi yöne gidiyorsa o yöne hareket edecek animasyonları oluşturacağız.
+    * "**Window -> Animation -> Animator**" seçilerek animasyonları yöneteceğimiz ekranı açıyoruz.
+    * Ekranın boş alanında sağ tıkla açılan menüden "**Create State -> From New Blend Tree**" seçilerek yeni bir kontroller oluşturuyoruz. İsmini "Movement" olarak güncelliyoruz.
+    * "Movement" üzerine gelip çift tıklayarak, yeni oluşturduğumuz blend tree yi açıyoruz.
+    * Soldaki "Parameters" panelinden "**horizontal: 0.0**" ve "**vertical: 0.0**" parametrelerini oluşturuyoruz.
+    * "Movement" blend tree si içerisindeyken ekrandaki "Blend Tree" yi seçiyoruz. "**Blend Type**" için "**2D Simple Directional**" değerini seçiyoruz.
+    * "2D Simple Directional" seçtikten sonra Parameters için açılan iki panelden sırayla "**horizontal**" ve "**vertical**" değerlerini seçiyoruz.
+    * Animator ekranında yaptığımız güncellemeleri bir kenara bırakıp yukarı, sağa ve sola animasyonlarını oluşturacağız. "Sprites" klasörü altındaki "rpg_sprite_walk" isminde olup parçalanmış görselin parçaları açılıyor.
+      * Yukarı yönlü parçalı tüm görseller seçilip, "Hierarchy" paneli alıntaki "MainCharacter" objesinin üzerine sürükleyip bırakıyoruz. Sonrasında açılan dosya kayıt dialog'undan "AnimationClips" seçilip "**MainCharacter_WalkAnimation_Up**" olarak kaydediyoruz.
+      * Sol yönlü parçalı tüm görseller seçilip, "Hierarchy" paneli alıntaki "MainCharacter" objesinin üzerine sürükleyip bırakıyoruz. Sonrasında açılan dosya kayıt dialog'undan "AnimationClips" seçilip "**MainCharacter_WalkAnimation_Left**" olarak kaydediyoruz.
+      * Sağ yönlü parçalı tüm görseller seçilip, "Hierarchy" paneli alıntaki "MainCharacter" objesinin üzerine sürükleyip bırakıyoruz. Sonrasında açılan dosya kayıt dialog'undan "AnimationClips" seçilip "**MainCharacter_WalkAnimation_Right**" olarak kaydediyoruz.
+    * "AnimatorControllers" klasörü altındaki "rpg_sprite_walk_0" dosyasının ismini "MainCharacterController" olarak güncelliyoruz.
+    * "Animator" pencersini tekrardan açıp, "Movement" blend tree sini çift tıklıyoruz. Açılan pencereden blend tree yi seçiyoruz. Inspector den 4 adet motion ekliyoruz. Oluşturduğumuz bu 4 motion için animasyon kliplerini seçiyoruz.
+      * MainCharacter_WalkAnimation_Right -> PosX: 1, PosY: 0
+      * MainCharacter_WalkAnimation_Up -> PosX: 0, PosY: 1
+      * MainCharacter_WalkAnimation_Left -> PosX: -1, PosY: 0
+      * MainCharacter_WalkAnimation_Down -> PosX: 0, PosY: -1
+    * "Hierarchy" içerisindeki "MainCharacter" seçiliyor. Sonrasında "Inspector" içerisinden "Animator" altındaki "Controller" alanına "Assets -> AnimatorControllers -> MainCharacterController" objesini sürükleyip bırakıyoruz.
+    * "Animator" pencersini tekrardan açıyoruz base layer'da yeni oluşturduğumuz "Movement" blend tree si üzerine sağ tıklıyoruz. Açılan menüden "Set as Layer Default State" değerini seçiyoruz. Atıl duruma gelen diğer tüm "MainCharacter_WalkAnimation_" ile başlayan animasyonları siliyoruz.
+    * Karakter hareketlerinin animasyon bağlantısını yapabilmek için "CharacterController2D" içerisinde aşağıdaki güncellemeleri yapıyoruz.
     
+```c#
+[RequireComponent(typeof(Rigidbody2D))]
+public class CharacterController2D : MonoBehaviour
+{
+    private Rigidbody2D _rigidbody2D;
+    [SerializeField]
+    public float speed = 2.0f;
+    private Vector2 _motionVector;
+    private Animator _animator;
+    void Awake()
+    {
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+        // MainCharacter üzerindeki Animator'e erişim sağlanıyor.
+        _animator = GetComponent<Animator>();
+    }
+    void Update()
+    {
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+        _motionVector = new Vector2(horizontal, vertical);
+        
+        // Animator üzerindeki parametrelere güncellemeyi bu şekilde gönderiyoruz.
+        _animator.SetFloat("horizontal", horizontal);
+        _animator.SetFloat("vertical", vertical);
+    }
+    void FixedUpdate()
+    {
+        Move();
+    }
+    private void Move()
+    {
+        _rigidbody2D.velocity = _motionVector * speed;
+    }
+}
+```
+
+***
+
+# Episode 2 - Cutting Trees and Picking Up Loot
     
