@@ -128,3 +128,11 @@ public class CharacterController2D : MonoBehaviour
     * "Tile Palette" ekranı açıkken sol taraftaki "Create New Palette" seçilerek "**Name: OverworldPalette**" ismi girilir ve "Create" butonuna basılır. Oluşturulacak paletin kaydedileceğini sormak için bir dialog açılacak. "Sprites" klasörünün altına "Palette" klasörü oluşturuldu.
     * "Tile Palette" ekranı açıkken, "Sprites" klasörü altındaki "Overworld" görselini paletin ortasına sürüklüyoruz. Dosya sürüklendiği anda paletin kaydedileceği dosya seçimi için bir dialog açılıyor. Açılan dialog da "Sprites -> Palette" klasörünün altına "OverworldPalette" klasörünü oluşturup seçiyoruz.
     * Palet şuan için kullanıma uygun, sahneyi boyamaya başlıyoruz. "Tile Palette" üzerindeki çimi ve fırçayı seçip, "Scene" sahneyi açıp boyuyoruz.
+
+  * Kesilecek ağacı oluşturacağız. Ağaç görseli "objects" içerisinde, ağacı kesip çıkarmamız gerekiyor. "objects" seçiliyken, "Inspector" üzerinde "**Sprite Mode: Multiple**" ve "**Pixel Per Unit: 16**" olarak güncelleyip, "Apply" butonuna basıyoruz. "Sprites Editor" butonuyla editörü açıp sadece almak istediğimiz ağacı mouse ile seçip "Apply" butonuyla ağaç dilimini alıyoruz. "Sprites" altında "objects" görselinin alınta dilimlenmiş "objects_0" ağaç görselini sahneye sürükleyip bırakıyoruz.
+
+  * Sahnedeki "objects_0" ağaç objesine çarpılabilir olması için "Box Collider 2D" ekliyoruz. Ağaç görselinin kenarlarında boşluklar var bu boşlukların çarpılabilir olmaması için collider'ın sınırlarını manuel olarak sahnede güncelliyoruz.
+
+  *  Sahnedeki "MainCharacter" in çarpabilir olması için "Box Collider 2D" ekliyoruz.
+
+  * Cinemachine ve Ana kamera sahnede karakterimizi görmemize engel oluyor. "Scene" sahne açıkken sağ üst köşede "Gizmos" menüsünden kameraların görünümünü engelliyoruz.
