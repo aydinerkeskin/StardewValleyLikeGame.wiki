@@ -161,7 +161,6 @@ public class TreeCuttable : ToolHit
 
   * Ağacın kesilme işlemine ara veriyoruz, ana karakterin hareket etmediğinde idle durumda kalmasını sağlayacak güncellemeler yapacağız. 
     * "Animator" penceresini açıyoruz ve 3 yeni parametre oluşturuyoruz. "lastHorizontal(float)", "lastVertical(float)", "isMoving(bool)"
-    * "Animator" penceresinde sağ tıklayıp "Create State -> From New Blend Tree" ile yeni bir blend tree oluşturuyoruz ismine de "Idle" ismini veriyoruz.
     * "MainCharacter" üzerine tanımlı "CharacterController2D" scriptinde bu yeni parametrelerin eklenmesini sağlıyoruz, scriptin son hali aşağıdaki gibir:
 ```c#
 [RequireComponent(typeof(Rigidbody2D))]
@@ -205,3 +204,5 @@ public class CharacterController2D : MonoBehaviour
     }
 }
 ```
+    * "Animator" penceresinde sağ tıklayıp "Create State -> From New Blend Tree" ile yeni bir blend tree oluşturuyoruz ismine de "Idle" ismini veriyoruz.
+    * "Idle" animasyonunun üzerine sağ tıklayıp "Set as Layer Default State" ile ana animasyonun "Idle" olmasını sağlıyoruz.
