@@ -136,3 +136,14 @@ public class CharacterController2D : MonoBehaviour
   *  Sahnedeki "MainCharacter" in çarpabilir olması için "Box Collider 2D" ekliyoruz. Karakterin dönmesinin önüne geçmek için "Rigidbody 2D" içerisindeki "**Contraints -> Freeze Rotation -> Z: Checked**"
 
   * Cinemachine ve Ana kamera sahnede karakterimizi görmemize engel oluyor. "Scene" sahne açıkken sağ üst köşede "Gizmos" menüsünden kameraların görünümünü engelliyoruz.
+
+  * Oyun içerisinde 2 tür etkileşim olacak 1. si bir şeye yaklaşıp etkileşime geç butonuna tıkladığımızda 2. si araçları kullandığımızda. Araçlardan etkilenmeyi sağlayacak ve miras alıncak aşağıdaki sınıfı oluşturuyoruz.
+```c#
+public class ToolHit : MonoBehaviour
+{
+    public virtual void Hit()
+    {
+        
+    }
+}
+```
