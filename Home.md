@@ -133,6 +133,6 @@ public class CharacterController2D : MonoBehaviour
 
   * Sahnedeki "objects_0" ağaç objesine çarpılabilir olması için "Box Collider 2D" ekliyoruz. Ağaç görselinin kenarlarında boşluklar var bu boşlukların çarpılabilir olmaması için collider'ın sınırlarını manuel olarak sahnede güncelliyoruz.
 
-  *  Sahnedeki "MainCharacter" in çarpabilir olması için "Box Collider 2D" ekliyoruz.
+  *  Sahnedeki "MainCharacter" in çarpabilir olması için "Box Collider 2D" ekliyoruz. Karakterin dönmesinin önüne geçmek için "Rigidbody 2D" içerisindeki "**Contraints -> Freeze Rotation -> Z: Checked**"
 
   * Cinemachine ve Ana kamera sahnede karakterimizi görmemize engel oluyor. "Scene" sahne açıkken sağ üst köşede "Gizmos" menüsünden kameraların görünümünü engelliyoruz.
