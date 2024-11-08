@@ -119,4 +119,12 @@ public class CharacterController2D : MonoBehaviour
 ***
 
 # Episode 2 - Cutting Trees and Picking Up Loot
-    
+ 
+  * Karakterin üzerinde hareket edeceği alanı oluşturacağız, bunun için paletimizi oluşturacağız. "Sprites" altındaki "**Overworld**" resmini seçiyoruz. Sonrasında "Inspector" üzerinde "**Sprite Mode: Multiple**" ve "**Pixel Per Unit: 16**" olarak güncelleyip, "Apply" butonuna basıyoruz. "Sprite" editörü açıp "**Slice -> Type: Grid By Cell Size**" seçiyoruz, "**Pixel Size X: 16 Y: 16**" olarak ayarlayıp "Apply" ile dilimliyoruz.
+
+  * En üstteki ana panelden "**GameObject -> 2D Object -> Tilemap**" seçilerek yeni bir tilemap oluşturuyoruz. "Hierarchy" panelinde "Grid -> Tilemap" olarak projeye eklendi.
+
+  * Eklediğimiz bu tuvali boyamak için bir palete ihtiyacımız var. En üst panelden "Window -> 2D -> Tile Palette" seçilerek palet ekranı açılır. Kullanımı kolaylaştırmak için "Project" ekranının yanına sürüklüyoruz.
+    * "Tile Palette" ekranı açıkken sol taraftaki "Create New Palette" seçilerek "**Name: OverworldPalette**" ismi girilir ve "Create" butonuna basılır. Oluşturulacak paletin kaydedileceğini sormak için bir dialog açılacak. "Sprites" klasörünün altına "Palette" klasörü oluşturuldu.
+    * "Tile Palette" ekranı açıkken, "Sprites" klasörü altındaki "Overworld" görselini paletin ortasına sürüklüyoruz. Dosya sürüklendiği anda paletin kaydedileceği dosya seçimi için bir dialog açılıyor. Açılan dialog da "Sprites -> Palette" klasörünün altına "OverworldPalette" klasörünü oluşturup seçiyoruz.
+    * Palet şuan için kullanıma uygun, sahneyi boyamaya başlıyoruz. "Tile Palette" üzerindeki çimi ve fırçayı seçip, "Scene" sahneyi açıp boyuyoruz.
