@@ -147,3 +147,14 @@ public class ToolHit : MonoBehaviour
     }
 }
 ```
+
+  * Sahnedeki "object_0" ağaç nesnesinin üzerine "TreeCuttable" scriptini oluşturuyoruz. Ağaç üzerine araç kullanılması durumunda objenin silinmesini sağlayacak.
+```c#
+public class TreeCuttable : ToolHit
+{
+    public override void Hit()
+    {
+        Destroy(gameObject);
+    }
+}
+```
