@@ -212,4 +212,4 @@ public class CharacterController2D : MonoBehaviour
       * MainCharacter_WalkAnimation_Up -> PosX: 0, PosY: 1
       * MainCharacter_WalkAnimation_Left -> PosX: -1, PosY: 0
       * MainCharacter_WalkAnimation_Down -> PosX: 0, PosY: -1
-    * "Movement" dan "Idle" a, "Idle" dan "Movement" a "MakeTransition" ile bağlantıyı kuruyoruz.
+    * "Movement" dan "Idle" a, "Idle" dan "Movement" a "MakeTransition" ile bağlantıyı kuruyoruz. "Movement -> Idle" arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: false**" değeri atanıyor. "Idle -> " arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: true**" değeri atanıyor.
