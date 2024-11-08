@@ -158,3 +158,7 @@ public class TreeCuttable : ToolHit
     }
 }
 ```
+
+  * Ağacın kesilme işlemine ara veriyoruz, ana karakterin hareket etmediğinde idle durumda kalmasını sağlayacak güncellemeler yapacağız. 
+    * "Animator" penceresini açıyoruz ve 3 yeni parametre oluşturuyoruz. "lastHorizontal(float)", "lastVertical(float)", "isMoving(bool)"
+    * "Animator" penceresinde sağ tıklayıp "Create State -> From New Blend Tree" ile yeni bir blend tree oluşturuyoruz ismine de "Idle" ismini veriyoruz.
