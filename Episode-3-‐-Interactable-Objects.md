@@ -13,7 +13,7 @@
 
 * "Animator" penceresinden "Idle" ve "Movement" içerisindeki animasyonları yeni oluşturduklarımızla güncelliyoruz. Animasyon içerisindeki karelerin sayısı az olduğundan çok hızlı gösteriliyor hızını azaltmamız gerekiyor. "Sprites -> AnimationClips -> CharacterAnimations" içerisindeki animasyonları seçip "Animation" penceresini açıyoruz. "Animation" penceresinin sağ üst köşesindeki üç noktayı tıklıyoruz, açılan menüden "Show Sample Rate" ile animasyondaki örnek oranını yürüme animasyonları için 4, hareket animasyonları için 6 olarak düzenliyoruz.
 
-* "MainCharacter" için "Character" isminde bir script oluşturuyoruz.
+* "MainCharacter" için "Character" isminde bir script oluşturuyoruz. Etkileşimde bulunulabilir objelerle olan bağlantıda bu sınıf kullanılacak.
 
 ```#c
 public class Character : MonoBehaviour
@@ -43,6 +43,26 @@ public class Interactable : MonoBehaviour
 {
     public virtual void Interact(Character character)
     { 
+    }
+}
+```
+
+* "ChestObject" üzerine "LootContainerInteract" scriptini oluşturuyoruz. Bu script içerisinde kapalı ve açık sandık objelerini parametre olarak bekliyoruz. Kapan ve açılmayı "isOpen" belirleyecek.
+
+```#c
+public class LootContainerInteract : Interactable
+{
+    [SerializeField] GameObject ChestClosed;
+    [SerializeField] GameObject ChestOpened;
+    [SerializeField] bool isOpened;
+    public override void Interact(Character character)
+    {
+        if (isOpened == false)
+        {
+            isOpened = true;
+            ChestClosed.SetActive(false);
+            ChestOpened.SetActive(true);
+        }
     }
 }
 ```
