@@ -205,7 +205,7 @@ public class CharacterController2D : MonoBehaviour
 }
 ```
 
-    * "Animator" penceresinde sağ tıklayıp "Create State -> From New Blend Tree" ile yeni bir blend tree oluşturuyoruz ismine de "Idle" ismini veriyoruz.
+  * "Animator" penceresinde sağ tıklayıp "Create State -> From New Blend Tree" ile yeni bir blend tree oluşturuyoruz ismine de "Idle" ismini veriyoruz.
     * "Idle" animasyonunun üzerine sağ tıklayıp "Set as Layer Default State" ile ana animasyonun "Idle" olmasını sağlıyoruz.
     * "Idle" blend tree sini çift tıklıyoruz. Açılan pencereden blend tree yi seçiyoruz. "Blend Type: 2D Simple Directional" tipini seçiyoruz. Parametre olarak "lastHorizontal" ve "lastVertical" değerlerini seçiyoruz. Inspector den 4 adet motion ekliyoruz. Oluşturduğumuz bu 4 motion için animasyon kliplerini seçiyoruz.
       * MainCharacter_WalkAnimation_Right -> PosX: 1, PosY: 0
