@@ -12,3 +12,5 @@
 "Sprites -> AnimationClips -> CharacterAnimations" klasörü altında oluşmuş olan tüm controller'ları siliyoruz. Sahnede bulunan "spriteshadowless_0..21" isimli tüm objeleri siliyoruz.
 
 * "Animator" penceresinden "Idle" ve "Movement" içerisindeki animasyonları yeni oluşturduklarımızla güncelliyoruz. Animasyon içerisindeki karelerin sayısı az olduğundan çok hızlı gösteriliyor hızını azaltmamız gerekiyor. "Sprites -> AnimationClips -> CharacterAnimations" içerisindeki animasyonları seçip "Animation" penceresini açıyoruz. "Animation" penceresinin sağ üst köşesindeki üç noktayı tıklıyoruz, açılan menüden "Show Sample Rate" ile animasyondaki örnek oranını yürüme animasyonları için 4, hareket animasyonları için 6 olarak düzenliyoruz.
+
+* Sandıkla etkileşimi oluşturacağız. "Sprites" klasörü altındaki "chest2" isimli görseli seçiyoruz. "Sprite Mode: Multiple", "Pixel Per Unit: 32" ve "Filter Mode: Point(no filter)" seçip "Apply" butonuna basıyoruz. Sonrasında "Sprite Editor" butonuna basarak dilimleme ekranını açıyoruz. Görselin içerisinde 2 adet sandık görseli var ikisini ayrı ayrı seçip "chest_closed" ve "chest_opened" isimlerini vererek dilimliyoruz.
