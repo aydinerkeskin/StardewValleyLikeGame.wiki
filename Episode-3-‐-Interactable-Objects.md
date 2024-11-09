@@ -67,7 +67,7 @@ public class LootContainerInteract : Interactable
 }
 ```
 
-* Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz.
+* Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz. Mouse'un 2. tuşu tıklandığına etrafta yeterli mesafe varsa "Interact" çağrımını yapılacaktır.
 ```#c
 public class CharacterInteractController : MonoBehaviour
 {
@@ -106,3 +106,5 @@ public class CharacterInteractController : MonoBehaviour
     }
 }
 ```
+
+16:38
