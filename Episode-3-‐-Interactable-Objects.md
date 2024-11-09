@@ -68,7 +68,7 @@ public class LootContainerInteract : Interactable
 ```
 
 * Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz.
-
+```#c
 public class CharacterInteractController : MonoBehaviour
 {
     CharacterController2D characterController;
@@ -105,3 +105,4 @@ public class CharacterInteractController : MonoBehaviour
         }
     }
 }
+```
