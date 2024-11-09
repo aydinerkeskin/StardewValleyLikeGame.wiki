@@ -13,4 +13,36 @@
 
 * "Animator" penceresinden "Idle" ve "Movement" içerisindeki animasyonları yeni oluşturduklarımızla güncelliyoruz. Animasyon içerisindeki karelerin sayısı az olduğundan çok hızlı gösteriliyor hızını azaltmamız gerekiyor. "Sprites -> AnimationClips -> CharacterAnimations" içerisindeki animasyonları seçip "Animation" penceresini açıyoruz. "Animation" penceresinin sağ üst köşesindeki üç noktayı tıklıyoruz, açılan menüden "Show Sample Rate" ile animasyondaki örnek oranını yürüme animasyonları için 4, hareket animasyonları için 6 olarak düzenliyoruz.
 
+* "MainCharacter" için "Character" isminde bir script oluşturuyoruz.
+
+```#c
+public class Character : MonoBehaviour
+{
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
+```
+
 * Sandıkla etkileşimi oluşturacağız. "Sprites" klasörü altındaki "chest2" isimli görseli seçiyoruz. "Sprite Mode: Multiple", "Pixel Per Unit: 32" ve "Filter Mode: Point(no filter)" seçip "Apply" butonuna basıyoruz. Sonrasında "Sprite Editor" butonuna basarak dilimleme ekranını açıyoruz. Görselin içerisinde 2 adet sandık görseli var ikisini ayrı ayrı seçip "chest_closed" ve "chest_opened" isimlerini vererek dilimliyoruz.
+
+* Sandık için "Hierarchy" panelinde empty bir obje oluşturup "ChestObject" ismini veriyoruz. Önceki adımda dilimlediğimiz 2 görseli bu obje içerisine sürüklüyoruz. "ChestObject" objesine "Box Collider 2D" ekliyoruz.
+
+* Karakter diğer objelerle 2 tür etkileşim oluşturabiliyor. 1. si olan "ToolHit" in geliştirmesini yapmıştık, bunun 2. si olan "Interact" ın geliştirmesini yapacağız. Sandık gibi etkileşimde bulunulabilir objeler için bu sınıfın miras alınmasını sağlayacağız.
+
+```#c
+public class Interactable : MonoBehaviour
+{
+    public virtual void Interact(Character character)
+    { 
+    }
+}
+```
