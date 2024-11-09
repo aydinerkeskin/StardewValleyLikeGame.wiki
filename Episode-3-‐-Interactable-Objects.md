@@ -47,7 +47,7 @@ public class Interactable : MonoBehaviour
 }
 ```
 
-* "ChestObject" üzerine "LootContainerInteract" scriptini oluşturuyoruz. Bu script içerisinde kapalı ve açık sandık objelerini parametre olarak bekliyoruz. Kapan ve açılmayı "isOpen" belirleyecek.
+* "ChestObject" üzerine "LootContainerInteract" scriptini oluşturuyoruz. Bu script içerisinde kapalı ve açık sandık objelerini parametre olarak bekliyoruz. Kapan ve açılmayı "isOpen" belirleyecek. "Hierarchy" paneli açıkken "ChestObject" nesnesini seçiyoruz. "Inspector" de "LootContainerInteract" bloğu içerisindeki "Chest Closed" ve "Chest Opened" için "ChestObjest" altındaki "chest_opened" ve "chest_closed" görsellerini sürükleyip bırakıyoruz.
 
 ```#c
 public class LootContainerInteract : Interactable
@@ -66,3 +66,5 @@ public class LootContainerInteract : Interactable
     }
 }
 ```
+
+* Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz.
