@@ -254,3 +254,44 @@ public class ToolsCharacterController : MonoBehaviour
     }
 }
 ```
+
+  * Ağacı kestiğimizde yere rastgele kütüklerin düşmesini istiyoruz. 
+    * "Sprites" klasörü altındaki "Overworld" dosyasını seçiyoruz. "Inspector" den "Sprite Editor" butonu ile dilimleyiciyi açıp kütüğü seçip dilimliyoruz.
+    * "TreeLog" görselini sahneye alıp boyutunu küçültüyoruz. Eklediğimiz bu "TreeLog" objesi yerden alınabilir bir obje olmalı, bunun için "PickUpItem" isminde bir script oluşturuyoruz.
+```c#
+public class PickUpItem : MonoBehaviour
+{
+    private Transform _player;
+    [SerializeField] float speed = 3.5f;
+    [SerializeField] float pickUpDistance = 1.5f;
+    [SerializeField] float ttl = 10.0f; // Yere düşen obje 10 sn de yerinden kaldırılmazsa, silinecek.
+    private void Awake()
+    {
+        _player = GameManager.Instance.Player.transform;
+    }
+    private void Update()
+    {
+        ttl = ttl - Time.deltaTime;
+        if (ttl < 0)
+        {
+            Debug.Log("ttl expired!!!");
+            Destroy(gameObject);
+        }
+        // Yerdeki alınabilir objeyle, oyuncunun arasındaki mesafe tespit ediliyor.
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance > pickUpDistance)
+        {
+            // Yerden alınabilir ojeye yakın değilsek, oyuncunun yanına çekmeyeceğiz.
+            return;
+        }
+        // Yerden alınabilir ojeye yakın, oyuncunun yanına çekeceğiz.
+        transform.position = Vector3.MoveTowards(transform.position, _player.position, speed * Time.deltaTime);
+        if (distance < 0.1f)
+        {
+            Debug.Log("pick up item.");
+            // Yerden alınabilir obje 0.1f den yakınsa, tamamen sahneden kaldırılıyor.
+            Destroy(gameObject);
+        }
+    }
+}
+```
