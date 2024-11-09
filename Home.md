@@ -257,7 +257,25 @@ public class ToolsCharacterController : MonoBehaviour
 
   * Ağacı kestiğimizde yere rastgele kütüklerin düşmesini istiyoruz. 
     * "Sprites" klasörü altındaki "Overworld" dosyasını seçiyoruz. "Inspector" den "Sprite Editor" butonu ile dilimleyiciyi açıp kütüğü seçip dilimliyoruz.
-    * "TreeLog" görselini sahneye alıp boyutunu küçültüyoruz. Eklediğimiz bu "TreeLog" objesi yerden alınabilir bir obje olmalı, bunun için "PickUpItem" isminde bir script oluşturuyoruz.
+    * "TreeLog" görselini sahneye alıp boyutunu küçültüyoruz. Eklediğimiz bu "TreeLog" objesi yerden alınabilir bir obje olmalı, bunun için "PickUpItem" isminde bir script oluşturuyoruz. Bu aşamada yere düşen objenin ana karakterle arasındaki mesafenin hesaplanmasına ihtiyacımız var bu nedenle "GameManager" sınıfını oluşturuyoruz. Bu sınıf singleton olarak çalışıyor.
+    * "Hierarchy" ekranından sağ tıkla açılan menüden "**GameManager**" isminde boş bir obje oluşturuyoruz. 
+    * "GameManager" objesine biraz önce oluşturduğumuz "GameManager" scriptini ekliyoruz. "Inspector" panelinde "GameManager" scriptinden dolayı eklenen paneldeki "Player" alanına "Hierarchy" ekranındaki "MainCharacter" objesini sürükleyip ekliyoruz.
+### GameManager
+```c#
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public GameObject Player;
+}
+```
+
+### PickUpItem
 ```c#
 public class PickUpItem : MonoBehaviour
 {
