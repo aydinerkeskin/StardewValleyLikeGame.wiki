@@ -1,1 +1,1 @@
-z
+* Ana karaktere uyguladığımız animasyon sadece 4 yöne dönüp yürümeyi sağlıyor. Yürümeye ek olarak alet kullanımını da ekleyebilmek için yeni bir sprite sheet dilimlemesi yapacağız. "Sprites" klasörü altına daha önce eklediğimiz "spriteshadowless" görselini seçiyoruz. "Sprite Mode: Multiple", "Pixel Per Unit: 32" ve "Filter Mode: Point(no filter)" seçip "Apply" butonuna basıyoruz. Sonrasında "Sprite Editor" butonuna basarak dilimleme ekranını açıyoruz. "Slice -> Type: Grid By Cell Size, Pixel Size X:30 Y:45" olarak seçip dilimliyoruz.
