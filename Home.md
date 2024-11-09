@@ -212,4 +212,45 @@ public class CharacterController2D : MonoBehaviour
       * MainCharacter_WalkAnimation_Up -> PosX: 0, PosY: 1
       * MainCharacter_WalkAnimation_Left -> PosX: -1, PosY: 0
       * MainCharacter_WalkAnimation_Down -> PosX: 0, PosY: -1
-    * "Movement" dan "Idle" a, "Idle" dan "Movement" a "MakeTransition" ile bağlantıyı kuruyoruz. "Movement -> Idle" arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: false**" değeri atanıyor. "Idle -> " arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: true**" değeri atanıyor.
+    * "Movement" dan "Idle" a, "Idle" dan "Movement" a "MakeTransition" ile bağlantıyı kuruyoruz. "**Movement -> Idle**" arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: false**" değeri atanıyor. "**Idle -> Movement**" arasındaki transition seçilip "**BlendTree Parameters -> Condition -> isMoving: true**" değeri atanıyor.
+
+  * "MainCharacter" için "ToolsCharacterController" scriptini oluşturuyoruz. Oluşturacağımız bu script sayesinde mouse'un sol tuşuna tıkladığımızda karakterin etrafındaki çemberin içerisinde "ToolHit" tipinde bir nesne varsa, bu nesneye vuracağız.
+
+```c#
+public class ToolsCharacterController : MonoBehaviour
+{
+    private CharacterController2D _character;
+    private Rigidbody2D _rigidbody2D;
+    [SerializeField]
+    float offsetDistance = 1.0f;
+    [SerializeField]
+    float sizeOfInteractableArea = 1.2f;
+    private void Awake()
+    {
+        _character = GetComponent<CharacterController2D>();
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            UseTool();
+        }
+    }
+    private void UseTool()
+    {
+        Vector2 position = _rigidbody2D.position + _character.LastMotionVector * offsetDistance;
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeOfInteractableArea);
+        foreach (var collider2D in colliders)
+        {
+            ToolHit hit = collider2D.GetComponent<ToolHit>();
+            if (hit != null)
+            {
+                Debug.Log("Ovv someting Hitto!!!");
+                hit.Hit();
+                break;
+            }
+        }
+    }
+}
+```
