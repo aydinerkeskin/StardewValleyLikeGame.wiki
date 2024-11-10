@@ -67,7 +67,7 @@ public class LootContainerInteract : Interactable
 }
 ```
 
-* Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz. Mouse'un 2. tuşu tıklandığına etrafta yeterli mesafe varsa "Interact" çağrımını yapılacaktır.
+* Ana karakterimizin sandıkla etkileşimini kurmak için "CharacterInteractController" scriptini oluşturuyoruz. Mouse'un 2. tuşu tıklandığına etrafta yeterli mesafe varsa "Interact" çağrımını yapılacaktır. Üstteki sandığın "LootContainerInteract" sınıfının "Interact" çağrımı gerçekleşir ve kapalı olan sandık açılır.
 ```#c
 public class CharacterInteractController : MonoBehaviour
 {
@@ -107,4 +107,67 @@ public class CharacterInteractController : MonoBehaviour
 }
 ```
 
-16:38
+* Ana karakter sandığın yanına geldiğinde sandığın üzerinde sandığı gösteren bir highlighter göstermek istiyoruz.
+  * Highlighter için "arrow_direction_down" isminde bir görsel bulup indirdim, "Sprites" klasörü altına kaydediyorum. Görseli sahneye sürükleyip "HighlightMarker" ismini veriyorum.
+  * Highlight kullanımını kontrol etmesi için "HighlightController" scriptini oluşturuyorum. Bu script bu haliyle highlight edilmek istenen objeyle "highlighter" objesinin sahne üzerindeki pozisyonunu eşitliyor. 
+```c#
+public class HighlightController : MonoBehaviour
+{
+    [SerializeField] GameObject highlighter;
+    GameObject currentTarget;
+    public void Highlight(GameObject target)
+    {
+        if (currentTarget == target)
+        {
+            return;
+        }
+        currentTarget = target;
+        Vector3 position = target.transform.position;
+        Highlight(position);
+    }
+    public void Highlight(Vector3 position)
+    {
+        highlighter.SetActive(true);
+        highlighter.transform.position = position;
+    }
+    public void Hide()
+    {
+        currentTarget = null;
+        highlighter.SetActive(false);
+    }
+}
+```
+
+  * Highlight sahne üzerinde aynı anda sadece 1 adet gösterilecek ve her objeden erişilebilir olması gerekiyor. Bu nedenle oluşturuğumuz "HighlightController" scriptini "Hierarchy" panelindeki "GameManager" objesine bağlıyoruz.
+
+  * Ana karakterin bulunduğu çapın içerisine interactable bir obje girdiği anda hightlighter'ı çapa giren objeyle aynı pozisyona almak istiyoruz. Bu nedenle "CharacterInteractController" üzerinde güncellemeler yapacağız.
+
+```c#
+public class CharacterInteractController : MonoBehaviour
+{
+    ...
+    [SerializeField] HighlightController highlightController;
+    ...
+    private void Update()
+    {
+        Check();
+        ...
+    }
+    private void Check()
+    {
+        Vector2 position = _rigidbody2D.position + characterController.LastMotionVector * offsetDistance;
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeOfInteractableArea);
+        foreach (var collider2D in colliders)
+        {
+            Interactable interactable = collider2D.GetComponent<Interactable>();
+            if (interactable != null)
+            {
+                Debug.Log("Ovv someting highlighto!!!");
+                highlightController.Highlight(interactable.gameObject);
+                break;
+            }
+        }
+    }
+}
+
+```
