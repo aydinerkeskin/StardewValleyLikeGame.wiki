@@ -6,3 +6,5 @@
   * En üstteki menüden "Edit -> Project Settings" ayarını açıyoruz. Soldaki "Graphics" menüsünü seçiyoruz. "Scriptable Render Pipepline Settings" alanına listeden "UniversalRenderPipelineAsset" dosyasını seçiyoruz.
   * Proje ayarını yaptıktan sonra render için projeyi yükseltmemiz gerekiyor. En üstteki menüden "Edit -> Render Pipeline -> Universal Render Pipeline -> 2D Renderer -> Upgrade Project to 2D Renderer" seçip yükseltiyoruz. Sonrasında tüm sahneyi yükseltmemiz gerekiyor, en üstteki menüden "Edit -> Render Pipeline -> Universal Render Pipeline -> 2D Renderer -> Upgrade Scene to 2D Renderer" seçip yükseltiyoruz.
   * Sahne şuan da kapkaranlık, kontrol edilebilir bir ışık objesi oluşturacağız. En üstteki menüden "GameObject -> Light -> 2D -> Global Light" seçerek sahneye "Global Light 2D" isminde bir ışık kaynağı ekledik.
+
+* "Hierarcy" panelindeki "GameManager" objesine gün döngüsünü yönetmek için "DayTimeController" scripti ekliyoruz. "Inspector" içerisinde "Night Time Curve" değerini "0-4 arası: 1, 6-21 arası: 0, 22-24 arası: 1"  olacak şekilde ayarlıyoruz.
