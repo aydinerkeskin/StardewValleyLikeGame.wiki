@@ -140,6 +140,8 @@ public class HighlightController : MonoBehaviour
 
   * Highlight sahne üzerinde aynı anda sadece 1 adet gösterilecek ve her objeden erişilebilir olması gerekiyor. Bu nedenle oluşturuğumuz "HighlightController" scriptini "Hierarchy" panelindeki "GameManager" objesine bağlıyoruz.
 
+  * "Hierarchy" panelinden "GameManager" objesini seçip, "Inspector" daki "HighlightController -> Highlighter" alanına, sahnedeki "HighlightMarker" objesini bağlıyoruz.
+
   * Ana karakterin bulunduğu çapın içerisine interactable bir obje girdiği anda hightlighter'ı çapa giren objeyle aynı pozisyona almak istiyoruz. Bu nedenle "CharacterInteractController" üzerinde güncellemeler yapacağız.
 
 ```c#
@@ -169,5 +171,6 @@ public class CharacterInteractController : MonoBehaviour
         }
     }
 }
-
 ```
+
+  * "Hierarchy" panelindeki "MainCharacter" objesini seçiyoruz, sonrasında "Inspector" panelinde "CharacterInteractController -> HighlightController" alanına "Hierarchy" panelindeki "GameManager" objesini sürükleyip ilişkilendiriyoruz.
