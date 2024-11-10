@@ -173,4 +173,39 @@ public class CharacterInteractController : MonoBehaviour
 }
 ```
 
-  * "Hierarchy" panelindeki "MainCharacter" objesini seçiyoruz, sonrasında "Inspector" panelinde "CharacterInteractController -> HighlightController" alanına "Hierarchy" panelindeki "GameManager" objesini sürükleyip ilişkilendiriyoruz.
+  * "Hierarchy" panelindeki "MainCharacter" objesini seçiyoruz, sonrasında "Inspector" panelinde "CharacterInteractController -> HighlightController" alanına "Hierarchy" panelindeki "GameManager" objesini sürükleyip ilişkilendiriyoruz. Oyunu bu haliyle başlattığımızda ana karakter sandığın yanına geldiğinde marker'ın sandığın üzerine geldiğini görürüz.
+
+  * Ana karakter sandığın yanından ayrıldığında highligter kaybolmuyor bunun için "CharacterInteractController" içerisinde güncelleme yapacağız.
+```c#
+public class CharacterInteractController : MonoBehaviour
+{
+    ...
+    private void Check()
+    {
+        Vector2 position = _rigidbody2D.position + characterController.LastMotionVector * offsetDistance;
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(position, sizeOfInteractableArea);
+        foreach (var collider2D in colliders)
+        {
+            Interactable interactable = collider2D.GetComponent<Interactable>();
+            if (interactable != null)
+            {
+                ...
+                return; ***
+            }
+        }
+        highlightController.Hide(); ***
+    }
+}
+```
+
+  * Sandık için "Interact" sınıfından türeyen "LootContainerInteract" scriptini oluşturmuştuk, NPC ler için sağ tuşla konuşma eventini hazırlamak istiyoruz. "Sprites" içesindeki "rpg_sprite_walk" görselinin dilimlenmiş olan "rpg_sprite_walk_0" görselini sahneye sürüklüyoruz. "Hierarchy" panelindeki "rpg_sprite_walk_0" objesine "BoxCollider2D" ekliyoruz. Ana karakter etkileşimini sağlamak için "Interactable" sınıfından türemiş olan "TalkInteract" scriptini oluşturduk.
+
+```c#
+public class TalkInteract : Interactable
+{
+    public override void Interact(Character character)
+    {
+        Debug.Log("You talked with me ...");
+    }
+}
+```
