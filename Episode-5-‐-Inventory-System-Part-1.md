@@ -1,1 +1,2 @@
 * "uipack_rpg_sheet" dosyasını "Assets -> Sprites" klasörü altına sürüklüyoruz. Inspector den "Sprite Mode: Multiple", "Filter Mode: Point(no filter)" ayarlarını yapıp "Apply" butonuna basıyoruz. "Sprite Editor" den invetory yapımında kullanmak üzere "WindowBase" ve "InventorySlot" görsellerini kesiyoruz.
+* "GameObject -> UI -> Panel" ile inventoryPanel ini oluşturuyoruz. Oluşturduğumuz bu panel'i "Hierarchy" den seçip "Inspector" de "Source Image" alanına bir önceki adımda oluşturduğumuz "WindowBase" imajını atıyoruz.
