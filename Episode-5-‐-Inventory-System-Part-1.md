@@ -52,3 +52,21 @@ Script içerisindeki "Data/Item" ın etkisini şu şekilde test ediyoruz. "Proje
       * Stackable: false
       * Icon: W_Staff01
 Oluşturduğumuz nesnelere yukarıdaki gibi imaj atamalarını yapıyoruz.
+
+* "InventoryPanel" deki 36 alanı yönetmede kullanılacak menü yü aşağıdaki script ile oluşturuyoruz.
+
+```c#
+[Serializable]
+public class ItemSlot
+{
+    public Item item;
+    public int count;
+}
+[CreateAssetMenu(menuName = "Data/Item Container")]
+public class ItemContainer : ScriptableObject
+{
+    public List<ItemSlot> slots;
+}
+```
+
+"Assets -> Items" seçiliyken sağ tıklıyoruz, "Create -> Data -> Item Container" ile nesneyi oluşturup "Inventory" ismini veriyoruz. "Inventory" seçiliyken "Inspector" den "Slots -> Size: 36" ile 36 slotluk bir alan oluşturuyoruz.
