@@ -70,3 +70,42 @@ public class ItemContainer : ScriptableObject
 ```
 
 "Assets -> Items" seçiliyken sağ tıklıyoruz, "Create -> Data -> Item Container" ile nesneyi oluşturup "Inventory" ismini veriyoruz. "Inventory" seçiliyken "Inspector" den "Slots -> Size: 36" ile 36 slotluk bir alan oluşturuyoruz.
+
+* "InventoryButton" ile inventory slotu içerisinde hangi tip nesne olduğunu ve kaç adet olduğunu göstermek istiyoruz. "InventoryButton" objesini "Prefabs" ler içerisine aldığımızdan "Prefabs" içerisinde yapacağımız güncelleme "InventoryPanel" içerisinde sahnede bulunan tüm slotları etkileyeceğinden güncellemeyi prefabs üzerinde yapacağız. 
+   * "Prefabs" içerisindeki "InventoryButton" u çift tıklayıp "Hierarcy" de bu prefab'e odaklanıyoruz. "ImageButton" üzerinde sağ tıklayıp açılan menüden "UI -> Image" ekliyoruz. "Hierarcy" de "Text" in üzerine sürüklüyoruz. "Inspector" den "middle-center" olarak konumlandırıp "Width:40" ve "Height:40" olarak ayarlıyoruz. "Text" in alt ve sağ kenarlarını butonun içerisine doğru konumlandırıyoruz. Varsayılan text değerini "9999" olarak güncelliyoruz. "Character -> Font Style: Bold", "Paragraph -> Aligment: Sağ alt" olarak güncelliyoruz.
+   * "Assets -> Scripts" altına "InventoryButton" scriptini oluşturuyoruz. Oluşturduğumuz scripti "InventoryButton" prefab'ine ekliyoruz.
+
+```c#
+public class InventoryButton : MonoBehaviour
+{
+    [SerializeField] Image icon;
+    [SerializeField] Text text;
+    int myIndex;
+    public void SetIndex(int index)
+    {
+        myIndex = index;
+    }
+    public void Set(ItemSlot slot)
+    {
+        icon.gameObject.SetActive(true);
+        icon.sprite = slot.item.Icon;
+        if (slot.item.Stackable == true)
+        {
+            text.gameObject.SetActive(true);
+            text.text = slot.count.ToString();
+        }
+        else
+        {
+            text.gameObject.SetActive(false);
+        }
+    }
+    public void Clean()
+    {
+        icon.sprite = null;
+        icon.gameObject.SetActive(false);
+        text.gameObject.SetActive(false);
+    }
+}
+```
+
+   * "InventoryButton" için oluşturduğumuz ve ilişkilendirdiğimiz script deki alanları prefab deki alanlarla bağlamamız gerekiyor. "InventoryButton" içerisindeki "Image" ve "Text" alanlarını "Inspector" deki "Inventory Button (Script)" içerisindeki "Icon" ve "Text" alanlarına sürükleyip bırakıyoruz.
