@@ -109,3 +109,42 @@ public class InventoryButton : MonoBehaviour
 ```
 
    * "InventoryButton" için oluşturduğumuz ve ilişkilendirdiğimiz script deki alanları prefab deki alanlarla bağlamamız gerekiyor. "InventoryButton" içerisindeki "Image" ve "Text" alanlarını "Inspector" deki "Inventory Button (Script)" içerisindeki "Icon" ve "Text" alanlarına sürükleyip bırakıyoruz.
+
+* "InventoryPanel" için aşağıdaki gibi bir script oluşturuyoruz. "Inspector" den "Inventory Panel (Script)" altındaki "Inventory" alanına "Assets -> Items -> Inventory" objesini sürükleyip bırakıyoruz. "InventoryPanel" altında oluşturduğumuz tüm butonları seçip "Buttons" alanına sürüklüyoruz.
+
+```c#
+public class InventoryPanel : MonoBehaviour
+{
+    [SerializeField] ItemContainer inventory;
+    [SerializeField] List<InventoryButton> buttons;
+
+    private void Start()
+    {
+        SetIndex();
+        Show();
+    }
+
+    private void SetIndex()
+    {
+        for (int i = 0; i < inventory.slots.Count; i++)
+        {
+            buttons[i].SetIndex(i);
+        }
+    }
+
+    private void Show()
+    {
+        for (int i = 0; i < inventory.slots.Count; i++)
+        {
+            if (inventory.slots[i].item == null)
+            {
+                buttons[i].Clean();
+            }
+            else
+            {
+                buttons[i].Set(inventory.slots[i]);
+            }
+        }
+    }
+}
+```
