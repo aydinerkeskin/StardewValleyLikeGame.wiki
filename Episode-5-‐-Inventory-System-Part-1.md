@@ -148,3 +148,5 @@ public class InventoryPanel : MonoBehaviour
     }
 }
 ```
+https://www.youtube.com/watch?v=mJLuKrk__tk&list=PL0GUZtUkX6t6wXF0U0WAQNVYL68pYUCZv&index=5
+24:28 den devam
