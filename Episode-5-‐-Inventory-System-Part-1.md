@@ -1,1 +1,1 @@
-a
+* "uipack_rpg_sheet" dosyasını "Assets -> Sprites" klasörü altına sürüklüyoruz. Inspector den "Sprite Mode: Multiple", "Filter Mode: Point(no filter)" ayarlarını yapıp "Apply" butonuna basıyoruz. "Sprite Editor" den invetory yapımında kullanmak üzere "WindowBase" ve "InventorySlot" görsellerini kesiyoruz.
