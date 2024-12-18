@@ -164,3 +164,99 @@ public class InventoryController : MonoBehaviour
     }
 }
 ```
+
+* Yere düşen nesneleri inventory slotlarına eklemeyi sağlayacak güncellemeleri yapacağız.
+   * "ItemContainer" scripti içerisine eklemeyi sağlayacak "Add" metodunu ekliyoruz.
+
+```c#
+[CreateAssetMenu(menuName = "Data/Item Container")]
+public class ItemContainer : ScriptableObject
+{
+    public List<ItemSlot> slots;
+    public void Add(Item item, int count = 1)
+    {
+        if (item.Stackable == true)
+        {
+            ItemSlot itemSlot = slots.Find(x => x.item == item);
+            if (itemSlot != null)
+            {
+                itemSlot.count += count;
+            }
+            else
+            {
+                itemSlot = slots.Find(x => x.item == null);
+                if (itemSlot != null)
+                {
+                    itemSlot.item = item;
+                    itemSlot.count = count;
+                }
+            }
+        }
+        else
+        {
+            //Add Non Stackable item to ours item container
+            ItemSlot itemSlot = slots.Find(x => x.item == null);
+            if (itemSlot != null)
+            {
+                itemSlot.item = item;
+                itemSlot.count = count;
+            }
+        }
+    }
+}
+```
+
+   * Ana karakterimizle oyun içi tüm nesnelerin iletişimini sağlayan "GameManager" scriptine "ItemContainer" tipindeki "InventoryContainer" nesnesini ekliyoruz. "Hierarchy" panelinden "GameManager" nesnesini seçiyoruz, "Inspector" den "Game Manager (Script)" sekmesi altındaki "Inventory Container" alanına "Project" panelindeki "Assets > Items > Inventory" nesnesini seçip bağlıyoruz.
+
+```c#
+public class GameManager : MonoBehaviour
+{
+    .
+    .
+    .
+    public ItemContainer inventoryContainer;
+}
+```
+
+   * Ana karakterin yerden nesne aldığında tetiklenen "PickUpItem" scripti içerisine "GameManager" üzerinden "inventoryContainer" a nesne ekleyecek bloğu ekliyoruz.
+
+```c#
+public class PickUpItem : MonoBehaviour
+{
+   ...
+   private void Update()
+   {
+        ...
+        if (distance < 0.1f)
+        {
+            Debug.Log("pick up item.");
+
+            if (GameManager.Instance.inventoryContainer != null)
+            {
+                GameManager.Instance.inventoryContainer.Add(item, count);
+            }
+            else
+            {
+                Debug.LogWarning("No inventory container attached to the game manager.");
+            }
+
+            // Yerden alınabilir obje 0.1f den yakınsa, tamamen sahneden kaldırılıyor.
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+   * Uygulamayı çalıştırdığımızda inventory ye eklenen odunları gösteremedik, "InventoryPanel" scriptine aşağıdaki güncellemeyi yapıyoruz.
+
+```c#
+public class InventoryPanel : MonoBehaviour
+{
+    ...
+    private void OnEnable()
+    {
+        Show();
+    }
+    ...
+}
+```
