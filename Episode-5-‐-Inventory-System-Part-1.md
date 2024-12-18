@@ -148,5 +148,19 @@ public class InventoryPanel : MonoBehaviour
     }
 }
 ```
-https://www.youtube.com/watch?v=mJLuKrk__tk&list=PL0GUZtUkX6t6wXF0U0WAQNVYL68pYUCZv&index=5
-24:28 den devam
+
+* Ana karakterimizin "I" butonuna bastığında "InventoryPanel" i açıp, "I" butonuna bastığımızda kapatmasını sağlayacak güncellemeyi yapacağız. "Hierarchy > Canvas > InventoryPanel" i seçip "Inspector" penceresinden en üstteki aktif mi check box'ını kaldırıyoruz ki uygulama açıldığında "InventoryPanel" görününür olmasın. "Project" panelinden "Assets > Scripts" klasörü altına "InventoryController" scriptini oluşturuyoruz. Oluşturduğumuz scripti "MainCharacter" üzerine sürükleyerek bağlıyoruz.
+
+```c#
+public class InventoryController : MonoBehaviour
+{
+    [SerializeField] GameObject panel;
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            panel.SetActive(!panel.activeInHierarchy);
+        }
+    }
+}
+```
