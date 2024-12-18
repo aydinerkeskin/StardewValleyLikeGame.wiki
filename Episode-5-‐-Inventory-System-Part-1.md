@@ -260,3 +260,25 @@ public class InventoryPanel : MonoBehaviour
     ...
 }
 ```
+
+* Uygulamayı çalıştırıp yerdeki odunları inventory ye eklediğimizi görüyoruz. Şimdi şöyle bir problemimiz var, oyunu kapatıp tekrar açtığımızda bir önceki oyundan inventory ye eklenen odunlar inventory de kalıyor. Bu aşamada unity nin "Inspector" ekranına bir buton ekleyip bu buton tıklandığında tüm slotları boşaltacak bir eklenti yazacağız. Bunun için "Assets" klasörü altına "Editor" isminde bir klasör oluşturuyoruz. Bu klasörün içerisine "ItemContainerEditor" isminde bir script oluşturuyoruz. Oluşturduğumuz bu script ile tüm "ItemContainer" dan türeyen nesneler etkilenmektedir. "Assets > Items" altındaki "Inventory" nesnesini seçip "Inspector" panelini açtığımızda "Clear container" butonun eklendiğini görürüz. Bu buton slot içerisinde atanmış tüm değerleri silmektedir.
+
+```c#
+[CustomEditor(typeof(ItemContainer))]
+public class ItemContainerEditor : Editor
+{
+    public override void OnInspectorGUI()
+    {
+        ItemContainer container = target as ItemContainer;
+        if (GUILayout.Button("Clear container"))
+        {
+            for (int i = 0; i < container.slots.Count; ++i)
+            {
+                container.slots[i].item = null;
+                container.slots[i].count = 0;
+            }
+        }
+        DrawDefaultInspector();
+    }
+}
+```
