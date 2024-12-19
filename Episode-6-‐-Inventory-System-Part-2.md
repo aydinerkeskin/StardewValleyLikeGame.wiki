@@ -23,6 +23,21 @@ public class ItemDragAndDropController : MonoBehaviour
     {
         itemSlot = new ItemSlot();
     }
+    public void OnClick(ItemSlot newItemSlot)
+    {
+        if (itemSlot.item == null)
+        {
+            itemSlot.Copy(newItemSlot);
+            newItemSlot.Clear();
+        }
+        else
+        {
+            Item item = newItemSlot.item;
+            int count = newItemSlot.count;
+            newItemSlot.Copy(itemSlot);
+            itemSlot.Set(item, count);
+        }
+    }
 }
 ```
 
@@ -44,6 +59,11 @@ public class ItemSlot
         item = null;
         count = 0;
     }
+    public void Set(Item item, int count)
+    {
+        this.item = item;
+        this.count = count;
+    }
 }
 ```
 
@@ -54,5 +74,20 @@ public class GameManager : MonoBehaviour
 {
     ...
     public ItemDragAndDropController dragAndDropController;
+}
+```
+
+* InventoryPanel i üzerindeki butonlara tıklandıktan sonra yeni bir butona tıklanırsa slot içerisindeki veriyi değiştirecek güncellemeyi yapacağız. Güncelleme "InventoryButton" scripti üzerinde yapılacak, "IPointerClickHandler" interface ini uygulayacağız.
+
+```c#
+public class InventoryButton : MonoBehaviour, IPointerClickHandler
+{
+    ...
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        ItemContainer inventory = GameManager.Instance.inventoryContainer;
+        GameManager.Instance.dragAndDropController.OnClick(inventory.slots[myIndex]);
+        transform.parent.GetComponent<InventoryPanel>().Show();
+    }
 }
 ```
