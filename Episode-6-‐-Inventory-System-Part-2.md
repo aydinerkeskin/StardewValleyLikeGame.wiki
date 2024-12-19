@@ -10,8 +10,8 @@ Bu bölüme başlarken proje dosyalarının klasörlerini yapılandırma ile ba�
          * InventoryPanel
    * "Sprites" klasörü altına "GUI" isminde bir klasör oluşturup, "uipack_rpg_sheet" görselini buraya sürüklüyoruz.
 
-* Inventory içerisindeki slotların sürükle bırakla verileri aktarmasını sağlayacağız.
-   * "ItemDragAndDropController" isminde bir script oluşturup sahnedeki ana karakterin tüm etkileşimini sağlayan "GameManager" objesine atamasını sağlıyoruz.
+Inventory içerisindeki slotların sürükle bırakla verileri aktarmasını sağlayacağız.
+* "ItemDragAndDropController" isminde bir script oluşturup sahnedeki ana karakterin tüm etkileşimini sağlayan "GameManager" objesine atamasını sağlıyoruz.
 
 ```c#
 public class ItemDragAndDropController : MonoBehaviour
@@ -24,7 +24,7 @@ public class ItemDragAndDropController : MonoBehaviour
 }
 ```
 
-   * "ItemSlot" üzerinden işlemleri gerçekleştireceğimizden "ItemSlot" scriptine "Copy" ve "Clear" metodlarını ekliyoruz.
+* "ItemSlot" üzerinden işlemleri gerçekleştireceğimizden "ItemSlot" scriptine "Copy" ve "Clear" metodlarını ekliyoruz.
 
 ```c#
 [Serializable]
@@ -45,7 +45,7 @@ public class ItemSlot
 }
 ```
 
-   * "GameManager" üzerindeki "DragAndDropController" scriptine erişimi sağlamak için instance'ına erişim için objeyi oluşturuyoruz.
+* "GameManager" üzerindeki "DragAndDropController" scriptine erişimi sağlamak için instance'ına erişim için objeyi oluşturuyoruz.
 
 ```c#
 public class GameManager : MonoBehaviour
