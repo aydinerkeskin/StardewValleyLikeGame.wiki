@@ -10,6 +10,8 @@ Bu bölüme başlarken proje dosyalarının klasörlerini yapılandırma ile ba�
          * InventoryPanel
    * "Sprites" klasörü altına "GUI" isminde bir klasör oluşturup, "uipack_rpg_sheet" görselini buraya sürüklüyoruz.
 
+***
+
 Inventory içerisindeki slotların sürükle bırakla verileri aktarmasını sağlayacağız.
 * "ItemDragAndDropController" isminde bir script oluşturup sahnedeki ana karakterin tüm etkileşimini sağlayan "GameManager" objesine atamasını sağlıyoruz.
 
