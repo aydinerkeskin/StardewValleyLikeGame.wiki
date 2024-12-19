@@ -138,3 +138,99 @@ public class ItemDragAndDropController : MonoBehaviour
 ```
 
 "ItemDragAndDropController" tarafında güncellemeyi yaptık, şimdi yeni oluşturduğumuz "DragItemIcon" imajıyla bağlantıyı sağlayacağız. "ItemDragAndDropController" scripti "GameManager" objesine atandığı için bu objeyi seçip "Inspector" panelini açıyoruz. "Item Drag And Drop Controller (Script)" sekmesinde yeni oluşmuş olan "Item Icon" alanına "Hierarchy" panelinde "Canvas" altındaki "DragItemIcon" imajını sürükleyip birleştiriyoruz.
+
+***
+
+Inventory deki nesnelerin oyun dünyasına atılma kısmını yapmaya çalışacağız. 
+
+* İlk olarak inventory den çıkardığımız nesnelerin tekrar oyun alanında oluşturulmasını sağlayacak "ItemSpawnManager" scriptini oluşturuyoruz. Sonrasında bu scriptin çalışabilmesi için sahnedeki "GameManager" objesine bağlıyoruz.
+
+```c#
+public class ItemSpawnManager : MonoBehaviour
+{
+    public static ItemSpawnManager Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    [SerializeField] GameObject pickupItemPrefab;
+
+    public void SpawnItem(Vector3 position, Item item, int count)
+    {
+        GameObject o = Instantiate(pickupItemPrefab, position, Quaternion.identity);
+        o.transform.localScale = new Vector3(1, 1, 1);
+        o.GetComponent<PickUpItem>().Set(item, count);
+    }
+}
+```
+
+* Ağaçların kesilmesi durumunda yere spawn etmek için kullandığımız "Assets > Prefabs > TreeLog" prefab'inin ismini "PickUpItemPrefab" olarak güncelliyoruz. Bu prefab in bağlı olduğu "PickUpItem" scripti üzerinde inventory slotundaki imaj ve adedi ile nesne oluşturulmasında kullanılacak scripti güncelliyoruz.
+
+```c#
+public class PickUpItem : MonoBehaviour
+{
+    ...
+    public void Set(Item item, int count)
+    {
+        this.item = item;
+        this.count = count;
+
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.sprite = item.Icon;
+    }
+}
+```
+
+* InventoryPanel inin dışına mouse un sol tuşuyla tıklanması durumunda "ItemSpawnManager" üzerinden nesne oluşturma fonksiyonunu ekliyoruz.
+
+```c#
+public class ItemDragAndDropController : MonoBehaviour
+{
+    ...
+    private void Update()
+    {
+        if (itemIcon.activeInHierarchy == true)
+        {
+            iconTransform.position = Input.mousePosition;
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                if (EventSystem.current.IsPointerOverGameObject() == false)
+                {
+                    Vector3 worldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                    worldPosition.z = 0;
+                    ItemSpawnManager.Instance.SpawnItem(worldPosition, itemSlot.item, itemSlot.count);
+
+                    itemSlot.Clear();
+                    itemIcon.SetActive(false);
+                }
+            }
+        }
+    }
+    ...
+}
+```
+
+* Ağaç kesildiğinde ortaya çıkan odunları bu yeni yönteme bağlıyoruz. "TreeCuttable" scriptinde aşağıdaki güncellemeleri yapıyoruz.
+
+```c#
+public class TreeCuttable : ToolHit
+{
+    ...
+    [SerializeField] Item item;
+    [SerializeField] int itemCountInOneDrop = 1;
+    public override void Hit()
+    {
+        while (dropCount > 0)
+        {
+            ...
+            ItemSpawnManager.Instance.SpawnItem(position, item, itemCountInOneDrop);
+        }
+        ...
+    }
+}
+```
+
+* "Assets > Prefabs" altındaki "Tree" nesnesini seçiyoruz "Inspector" panelinden "Tree Cuttable (Script)" sekmesini açıyoruz. "Item" alanına "Assets > GameData > Items" altındaki "Wood" nesnesni sürükleyip bağlıyoruz. "Item Count In One Drop" değerini 1 olarak giriyoruz.
