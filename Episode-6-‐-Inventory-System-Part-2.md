@@ -91,3 +91,50 @@ public class InventoryButton : MonoBehaviour, IPointerClickHandler
     }
 }
 ```
+
+* Sürükleme efektini oluşturacağız. "Hierarchy" panelinde "InventoryPanel" in içerisinde bulunduğu "Canvas" objesine "Create > UI > Image" tipinde bir nesne ekliyoruz, ismini "DragItemIcon" olarak güncelliyoruz. "DragItemTcon" seçiliyken "Inspector" panelinden imajı pasif hale getiriyoruz, imajın boyutunu "Width:32" "Height:32" olarak güncelliyoruz, "Image" sekmesindeki "Raycast Target" checkbox ını kaldırıyoruz. İlk seçilen slotun içerisindeki kaynağın imajını "DragItemIcon" imajına atamak için "ItemDragAndDropController" scriptinde aşağıdaki güncellemeleri yapıyoruz.
+
+```c#
+public class ItemDragAndDropController : MonoBehaviour
+{
+    ...
+    [SerializeField] GameObject itemIcon;
+    RectTransform iconTransform;
+    Image itemIconImage;
+
+    private void Start()
+    {
+        ...
+        iconTransform = itemIcon.GetComponent<RectTransform>();
+        itemIconImage = itemIcon.GetComponent<Image>();
+    }
+    private void Update()
+    {
+        if (itemIcon.activeInHierarchy == true)
+        {
+            iconTransform.position = Input.mousePosition;
+        }
+    }
+    public void OnClick(ItemSlot newItemSlot)
+    {
+        ...
+        UpdateIcon();
+    }
+
+    private void UpdateIcon()
+    {
+        if (itemSlot.item == null)
+        {
+            itemIcon.SetActive(false);
+            itemIconImage.sprite = null;
+        }
+        else
+        {
+            itemIcon.SetActive(true);
+            itemIconImage.sprite = itemSlot.item.Icon;
+        }
+    }
+}
+```
+
+"ItemDragAndDropController" tarafında güncellemeyi yaptık, şimdi yeni oluşturduğumuz "DragItemIcon" imajıyla bağlantıyı sağlayacağız. "ItemDragAndDropController" scripti "GameManager" objesine atandığı için bu objeyi seçip "Inspector" panelini açıyoruz. "Item Drag And Drop Controller (Script)" sekmesinde yeni oluşmuş olan "Item Icon" alanına "Hierarchy" panelinde "Canvas" altındaki "DragItemIcon" imajını sürükleyip birleştiriyoruz.
